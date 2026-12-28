@@ -36,6 +36,11 @@ describe('findEnvReferences', () => {
   it('分割代入は拾えない（宣言側で持つ前提）', () => {
     expect(findEnvReferences('const { TABLE_NAME } = process.env;')).toEqual([]);
   });
+
+  it('コメントや文字列の中の名前も拾う（構文解析はしない）', () => {
+    const source = ['// 以前は process.env.OLD_NAME を読んでいた', "const hint = 'process.env.IN_STRING を設定してください';"].join('\n');
+    expect(findEnvReferences(source)).toEqual(['IN_STRING', 'OLD_NAME']);
+  });
 });
 
 describe('findConfigDrift', () => {

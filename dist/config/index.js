@@ -26,6 +26,9 @@ const ENV_REFERENCE = /\b(?:process\.env|import\.meta\.env|env|environment)\s*(?
  *
  * 拾えないもの: 分割代入（`const { A } = process.env`）、変数に入れた名前での参照。
  * そうした読み方をしている変数は宣言漏れを検出できないので、宣言側で持つこと。
+ *
+ * 余分に拾うもの: コメントや文字列の中に同じ形で書いた名前。構文解析をしない代わりの割り切りで、
+ * 見逃しではなく「宣言漏れ」として目に見える側に倒れる。
  */
 export function findEnvReferences(source) {
     const names = new Set();
