@@ -15,7 +15,7 @@ npm には公開していません。git タグで参照します。
 ## インストール
 
 ```bash
-pnpm add github:pyonta0215/aws-kit#v0.6.0
+pnpm add github:pyonta0215/aws-kit#v0.7.0
 ```
 
 AWS SDK と aws-jwt-verify は同梱しません。使うサブパスに応じて、利用側で入れてください（peerDependencies）。
@@ -139,6 +139,7 @@ describeConfig(config, process.env);
 | `local` | ローカル開発・ビルドだけ | 本番に影響しない |
 
 `findEnvReferences` が拾うのは `process.env.X` / `import.meta.env.X` / `env.X` / `environment.X` と、それぞれの `['X']` 形です。分割代入や、変数に入れた名前での参照は拾えません。
+逆に、コメントや文字列の中に同じ形で書いた名前は拾います（構文解析はしていません）。使っていない変数が `undeclared` に出たら、コメントの書き方を変えるか、宣言に足してください。
 
 ### cognito/testing（テスト専用）
 
